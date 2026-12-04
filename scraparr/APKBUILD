@@ -1,5 +1,5 @@
 pkgname=scraparr
-pkgver=3.2.0
+pkgver=3.2.1
 pkgrel=0
 pkgdesc="Prometheus exporter for the *arr suite"
 url="https://github.com/thecfu/scraparr"
@@ -39,7 +39,7 @@ package() {
 }
 
 sha512sums="
-8d73c3550f5c35324a7ca4cb62cc8c53ba4852f20eacbe2f0a5e1c9999657313a489dab385c44386a354bf20504e4a4ef39bb2e6a2c31403b14d9c269fc9156d  scraparr-3.2.0.zip
+b0e1848da4602a7c9e4794eb30f12eb93709fa7a217fcb18b970503a7581c4c9ca3c72673cecbc3539200cb1f4cec46b8f119f3b76690087ff2abe26f22f83e4  scraparr-3.2.1.zip
 982e570b4b12300ca47cae5aafafe4b491dbe6db955aea4abc4fb5198d746d5149f3d3081856ed4edd3f002b2bd391eca7bcf521296a2087b0ebd124fb87e3af  scraparr.confd
 eed9ca9faa337f0e3ad95a288c7242ce3d49b4714ffcb55b94709e1e595df626b5b139d314d3ab19353171b9b5b2811c62f3a4641e3569cb01d175c6913c07b6  scraparr.initd
 003cef5fd39cdfc2804c8fc7d91a76b8c8f2d8b48ee3a1876b4d6f408c1022cea51543be5a374d059bc5e6b842596d93bb57d11803796f51f5cca5bef1053054  scraparr.wrapper
