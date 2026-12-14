@@ -25,6 +25,8 @@ fi
 docker run --rm \
   -v "$PWD/${APP_NAME}":/work -w /work \
   "alpine:${ALPINE_VERSION}" sh -euo pipefail -c '
+    orig=$(stat -c %u:%g /work)
+    trap "chown -R $orig /work" EXIT # give files back, or the runner cannot rewrite them later (git rebase)
     apk add --no-cache abuild
     adduser -D builder
     addgroup builder abuild
