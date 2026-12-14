@@ -16,6 +16,7 @@ An automated Alpine package repository for self-hosted apps that aren't in
 | `seerr`, `seerr-openrc` | Media request manager for Plex/Jellyfin/Emby | [seerr-team/seerr](https://github.com/seerr-team/seerr) |
 | `stash`, `stash-openrc`, `stash-python` | Media organizer | [stashapp/stash](https://github.com/stashapp/stash) |
 | `tautulli`, `tautulli-openrc` | Plex monitoring | [Tautulli/Tautulli](https://github.com/Tautulli/Tautulli) |
+| `headscale`, `headscale-openrc` | Self-hosted Tailscale control server | [juanfont/headscale](https://github.com/juanfont/headscale) |
 
 Targets **Alpine `edge`, `x86_64`**. Packages with Python extensions are built against edge's
 current Python and won't work on stable branches.

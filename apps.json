@@ -3,5 +3,6 @@
   {"app": "stashapp",   "pkg": "stash",    "upstream": "stashapp/stash",       "port": 9999},
   {"app": "tautulli",   "pkg": "tautulli", "upstream": "Tautulli/Tautulli",    "port": 8181},
   {"app": "jellyseerr", "pkg": "seerr",    "upstream": "seerr-team/seerr",     "port": 5055},
-  {"app": "scraparr",   "pkg": "scraparr", "upstream": "thecfu/scraparr",      "port": 7100}
+  {"app": "scraparr",   "pkg": "scraparr", "upstream": "thecfu/scraparr",      "port": 7100},
+  {"app": "headscale",  "pkg": "headscale", "upstream": "juanfont/headscale",  "port": 8080}
 ]

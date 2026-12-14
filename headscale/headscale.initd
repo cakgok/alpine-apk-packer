@@ -1,0 +1,31 @@
+#!/sbin/openrc-run
+# /etc/init.d/headscale
+
+name="Headscale"
+description="Self-hosted Tailscale control server"
+
+cfgfile="${cfgfile:-/etc/headscale/config.yaml}"
+directory="${directory:-/var/lib/headscale}"
+output_logger="logger -t headscale -p daemon.info"
+error_logger="logger -t headscale -p daemon.err"
+
+command_user="${command_user:-headscale:headscale}"
+
+supervisor="supervise-daemon"
+command="/usr/bin/headscale"
+command_args="serve --config ${cfgfile}"
+required_files="${cfgfile}"
+respawn_delay=5
+respawn_max=10
+
+depend() {
+	need net
+	use logger
+	after firewall
+}
+
+start_pre() {
+	checkpath --directory --mode 0750 --owner "${command_user}" "${directory}"
+	# unix_socket in config.yaml defaults to /var/run/headscale/headscale.sock
+	checkpath --directory --mode 0750 --owner "${command_user}" /run/headscale
+}

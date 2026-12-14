@@ -1,0 +1,73 @@
+# Based on aports community/headscale by Patrycja Rosa <alpine@ptrcnull.me>
+pkgname=headscale
+pkgver=0.29.8
+pkgrel=0
+pkgdesc="Open source, self-hosted implementation of the Tailscale control server"
+url="https://github.com/juanfont/headscale"
+arch="x86_64"
+license="BSD-3-Clause"
+makedepends="go"
+checkdepends="postgresql17"
+options="net" # fetch go modules
+
+pkgusers="headscale"
+pkggroups="headscale"
+subpackages="
+	$pkgname-openrc::x86_64
+	$pkgname-bash-completion::x86_64
+	$pkgname-fish-completion::x86_64
+	$pkgname-zsh-completion::x86_64
+	"
+install="$pkgname.pre-install"
+
+source="$pkgname-$pkgver.tar.gz::https://github.com/juanfont/headscale/archive/v$pkgver/headscale-$pkgver.tar.gz
+	headscale.initd
+	headscale.confd
+	"
+
+prepare() {
+	default_prepare
+
+	# headscale takes its version from Go build info, which is "dev" when built
+	# from a tarball. A "dev" build skips the database upgrade-path check
+	# (no multi-minor jumps, no downgrades), so stamp the real version in.
+	sed -i "s/^\(\s*Version:\s*\)\"dev\",$/\1\"v$pkgver\",/" hscontrol/types/version.go
+	grep -q "\"v$pkgver\"" hscontrol/types/version.go \
+		|| die "could not stamp version into hscontrol/types/version.go"
+}
+
+build() {
+	go build ./cmd/headscale
+
+	mkdir completions
+	./headscale completion bash > completions/bash
+	./headscale completion fish > completions/fish
+	./headscale completion zsh > completions/zsh
+}
+
+check() {
+	# -short skips the integration tests, which headscale runs whenever
+	# /.dockerenv exists (it does in the build container) and which need
+	# their own docker setup.
+	#
+	# tests use runtime.Caller() to find their testdata, which breaks with -trimpath
+	GOFLAGS="${GOFLAGS/-trimpath/}" go test -short ./...
+}
+
+package() {
+	install -Dm755 headscale "$pkgdir"/usr/bin/headscale
+	install -Dm644 config-example.yaml "$pkgdir"/etc/headscale/config.yaml
+
+	install -Dm755 "$srcdir"/$pkgname.initd "$pkgdir"/etc/init.d/$pkgname
+	install -Dm644 "$srcdir"/$pkgname.confd "$pkgdir"/etc/conf.d/$pkgname
+
+	install -Dm644 completions/bash "$pkgdir"/usr/share/bash-completion/completions/headscale
+	install -Dm644 completions/fish "$pkgdir"/usr/share/fish/vendor_completions.d/headscale.fish
+	install -Dm644 completions/zsh "$pkgdir"/usr/share/zsh/site-functions/_headscale
+}
+
+sha512sums="
+8259ba95b5c32309349f808523479e516c3e8854c227a1d58e9e84a9ffe225fc57450257ef64e7564238cadfc0488869ae6fbe60c747ef088670d57ed9699f2c  headscale-0.29.8.tar.gz
+f75c53f42ff120d74289df1b2aa9ecb2e0328417578853cc38153b06174eac18adac545ef2be3abcc13a82e1fc0cc38526422b3395d16824f902d2786308de1e  headscale.initd
+e4597f3deddb162675c239e601363d664a9f31fe1407aa3e7148ee7717b65aa09dc6084adaf4282cf958c42b8cf4db51aca8e9be9b841e686e482c4565575684  headscale.confd
+"

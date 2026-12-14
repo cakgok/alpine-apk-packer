@@ -1,0 +1,7 @@
+# /etc/conf.d/headscale
+# Sourced by /etc/init.d/headscale.
+# Headscale itself is configured in /etc/headscale/config.yaml: at least set
+# server_url (and listen_addr) before pointing clients at it.
+command_user="headscale:headscale"
+cfgfile="/etc/headscale/config.yaml"
+directory="/var/lib/headscale"
