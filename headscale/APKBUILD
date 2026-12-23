@@ -1,6 +1,6 @@
 # Based on aports community/headscale by Patrycja Rosa <alpine@ptrcnull.me>
 pkgname=headscale
-pkgver=0.29.8
+pkgver=0.29.9
 pkgrel=0
 pkgdesc="Open source, self-hosted implementation of the Tailscale control server"
 url="https://github.com/juanfont/headscale"
@@ -67,7 +67,7 @@ package() {
 }
 
 sha512sums="
-8259ba95b5c32309349f808523479e516c3e8854c227a1d58e9e84a9ffe225fc57450257ef64e7564238cadfc0488869ae6fbe60c747ef088670d57ed9699f2c  headscale-0.29.8.tar.gz
+bb2166f4049249198600a9e8751a9fd1fc1fbeed9aea33f9b8e7f549fdae0b1db5266c155461125048f498286fcce5628883524605f157cafa2b4d38178ecc64  headscale-0.29.9.tar.gz
 f75c53f42ff120d74289df1b2aa9ecb2e0328417578853cc38153b06174eac18adac545ef2be3abcc13a82e1fc0cc38526422b3395d16824f902d2786308de1e  headscale.initd
 e4597f3deddb162675c239e601363d664a9f31fe1407aa3e7148ee7717b65aa09dc6084adaf4282cf958c42b8cf4db51aca8e9be9b841e686e482c4565575684  headscale.confd
 "
